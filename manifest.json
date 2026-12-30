@@ -1,11 +1,85 @@
 {
   "manifest_version": 3,
   "name": "X ID Grabber",
-  "version": "1.0.0",
-  "description": "Copie o ID permanente e o link com ID de qualquer conta do X. Por Meresye.",
-  "action": { "default_popup": "popup.html", "default_title": "X ID Grabber" },
-  "icons": { "128": "icon.png" },
+  "version": "2.1.0",
+  "description": "__MSG_desc__",
+  "default_locale": "en",
+  "minimum_chrome_version": "111",
+  "homepage_url": "https://github.com/Meresye/X-ID-Grabber",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X ID Grabber",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
   "content_scripts": [
-    { "matches": ["https://x.com/*", "https://twitter.com/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle", "world": "MAIN" }
-  ]
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "keys.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "save.js",
+        "bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "copy-id": {
+      "suggested_key": {
+        "default": "Alt+I"
+      },
+      "description": "__MSG_cmdCopy__"
+    },
+    "save-post": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "__MSG_cmdSave__"
+    }
+  }
 }

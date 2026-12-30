@@ -1,0 +1,455 @@
+{
+  "desc": {
+    "message": "Copie o ID permanente das contas do X, acompanhe trocas de @ e salve posts completos em vários formatos. Por Meresye."
+  },
+  "settings": {
+    "message": "Opções"
+  },
+  "back": {
+    "message": "Voltar"
+  },
+  "search": {
+    "message": "Buscar ou abrir por ID ou @"
+  },
+  "open": {
+    "message": "Abrir"
+  },
+  "searchBad": {
+    "message": "Digite um ID, um @ ou um link do X."
+  },
+  "clear": {
+    "message": "Limpar lista"
+  },
+  "copyId": {
+    "message": "Copiar ID"
+  },
+  "copyLink": {
+    "message": "Copiar link"
+  },
+  "idOk": {
+    "message": "ID copiado"
+  },
+  "linkOk": {
+    "message": "Link copiado"
+  },
+  "fail": {
+    "message": "O navegador não deixou copiar"
+  },
+  "noneT": {
+    "message": "Nenhum perfil aberto"
+  },
+  "noneP": {
+    "message": "Abra um perfil ou post para ver o ID aqui, ou use os botões ao lado do @."
+  },
+  "staleT": {
+    "message": "Recarregue esta aba"
+  },
+  "staleP": {
+    "message": "Ela estava aberta antes de a extensão ser instalada ou atualizada."
+  },
+  "reload": {
+    "message": "Recarregar"
+  },
+  "awayT": {
+    "message": "Você não está no X"
+  },
+  "awayP": {
+    "message": "Abra o X para copiar o ID de qualquer conta."
+  },
+  "openX": {
+    "message": "Abrir o X"
+  },
+  "where": {
+    "message": "Mostrar botões em"
+  },
+  "posts": {
+    "message": "Posts"
+  },
+  "postsSub": {
+    "message": "Ao lado do autor, também nos citados"
+  },
+  "profiles": {
+    "message": "Perfis"
+  },
+  "profilesSub": {
+    "message": "Ao lado do @ no topo do perfil"
+  },
+  "lists": {
+    "message": "Listas e sugestões"
+  },
+  "listsSub": {
+    "message": "Seguidores, busca e Quem seguir"
+  },
+  "by": {
+    "message": "Criado por Meresye"
+  },
+  "version": {
+    "message": "Versão"
+  },
+  "people": {
+    "message": "Contas salvas"
+  },
+  "clearTip": {
+    "message": "Favoritos, notas e contas com mudanças ficam"
+  },
+  "seeAcc": {
+    "message": "Ver conta: notas, histórico e o que guardar"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "erase": {
+    "message": "Apagar"
+  },
+  "noteT": {
+    "message": "Nota"
+  },
+  "note": {
+    "message": "Nota"
+  },
+  "noteP": {
+    "message": "Só você vê"
+  },
+  "noteOk": {
+    "message": "Nota salva"
+  },
+  "noteGone": {
+    "message": "Nota apagada"
+  },
+  "before": {
+    "message": "Antes:"
+  },
+  "was": {
+    "message": "antes @$1"
+  },
+  "wasTip": {
+    "message": "Esta conta era @$1 e agora é @$2"
+  },
+  "newName": {
+    "message": "mudou o nome"
+  },
+  "newImg": {
+    "message": "mudou a foto"
+  },
+  "oldImg": {
+    "message": "Foto anterior"
+  },
+  "trackT": {
+    "message": "Guardar quando mudar"
+  },
+  "trackOne": {
+    "message": "Vale só para esta conta. A mudança é notada quando a conta aparece na sua tela."
+  },
+  "trackAll": {
+    "message": "Vale para as contas salvas. Para escolher por conta, clique nela na lista."
+  },
+  "kAt": {
+    "message": "@ da conta"
+  },
+  "kName": {
+    "message": "Nome"
+  },
+  "kImg": {
+    "message": "Foto do perfil"
+  },
+  "logT": {
+    "message": "Mudanças"
+  },
+  "logNone": {
+    "message": "Nenhuma mudança vista desde que você salvou."
+  },
+  "born": {
+    "message": "Conta criada em $1"
+  },
+  "pin": {
+    "message": "Favoritar"
+  },
+  "unpin": {
+    "message": "Tirar dos favoritos"
+  },
+  "drop": {
+    "message": "Remover conta"
+  },
+  "dropSure": {
+    "message": "Apagar a nota e o histórico desta conta?"
+  },
+  "saveBtn": {
+    "message": "Salvar post"
+  },
+  "saveBtnSub": {
+    "message": "Botão com imagem, PDF, ZIP e copiar"
+  },
+  "tagBtn": {
+    "message": "Notas e trocas de @"
+  },
+  "tagBtnSub": {
+    "message": "Etiqueta ao lado do nome no X"
+  },
+  "choose": {
+    "message": "O que salvar do post"
+  },
+  "chooseSub": {
+    "message": "Conteúdo e formatos do ZIP"
+  },
+  "partsT": {
+    "message": "Conteúdo"
+  },
+  "partsP": {
+    "message": "Vale para todos os formatos. O que ficar de fora é anotado no arquivo."
+  },
+  "part_photos": {
+    "message": "Fotos"
+  },
+  "part_videos": {
+    "message": "Vídeos e GIFs"
+  },
+  "videosSub": {
+    "message": "Desligado, fica só a capa"
+  },
+  "part_quote": {
+    "message": "Post citado"
+  },
+  "part_counts": {
+    "message": "Números"
+  },
+  "countsSub": {
+    "message": "Curtidas, reposts, visualizações"
+  },
+  "part_community": {
+    "message": "Nota da comunidade"
+  },
+  "part_replies": {
+    "message": "Respostas"
+  },
+  "repliesSub": {
+    "message": "As já carregadas na página do post"
+  },
+  "zipT": {
+    "message": "Formatos no ZIP"
+  },
+  "as_png": {
+    "message": "Imagem"
+  },
+  "as_pdf": {
+    "message": "PDF"
+  },
+  "as_html": {
+    "message": "Página offline"
+  },
+  "as_txt": {
+    "message": "Texto"
+  },
+  "as_json": {
+    "message": "Dados"
+  },
+  "as_media": {
+    "message": "Fotos e vídeos originais"
+  },
+  "fmtT": {
+    "message": "Copiar ID como"
+  },
+  "backupT": {
+    "message": "Backup das contas"
+  },
+  "backupP": {
+    "message": "Contas, notas, histórico e opções, para guardar ou levar a outro navegador."
+  },
+  "backupOut": {
+    "message": "Exportar"
+  },
+  "backupIn": {
+    "message": "Importar"
+  },
+  "backupCsv": {
+    "message": "Exportar planilha (CSV)"
+  },
+  "backupOk": {
+    "message": "Arquivo salvo nos downloads"
+  },
+  "loadT": {
+    "message": "Importar backup"
+  },
+  "loadP": {
+    "message": "Escolha o arquivo .json exportado pela X ID Grabber. As contas entram junto com as que você já tem, e as opções do arquivo são aplicadas."
+  },
+  "loadGo": {
+    "message": "Escolher arquivo"
+  },
+  "loadOk": {
+    "message": "Pronto: $1 contas importadas."
+  },
+  "loadBad": {
+    "message": "Este arquivo não é um backup da X ID Grabber."
+  },
+  "keysT": {
+    "message": "Atalhos do teclado"
+  },
+  "keysGo": {
+    "message": "Mudar atalhos"
+  },
+  "keysNone": {
+    "message": "Sem atalho"
+  },
+  "cmdCopy": {
+    "message": "Copiar o ID da conta aberta"
+  },
+  "cmdSave": {
+    "message": "Salvar o post aberto"
+  },
+  "postT": {
+    "message": "Post aberto"
+  },
+  "saveT": {
+    "message": "Salvar post"
+  },
+  "zipShot": {
+    "message": "ZIP com print"
+  },
+  "zipShotTip": {
+    "message": "Tudo em um ZIP, junto com um print da aba como está agora"
+  },
+  "copyImg": {
+    "message": "Copiar imagem"
+  },
+  "saveAll": {
+    "message": "Salvar tudo"
+  },
+  "making": {
+    "message": "Montando…"
+  },
+  "fetching": {
+    "message": "Baixando mídia $1 de $2…"
+  },
+  "saved": {
+    "message": "Post salvo"
+  },
+  "imgOk": {
+    "message": "Imagem copiada"
+  },
+  "imgOkP": {
+    "message": "cole com Ctrl+V"
+  },
+  "saveFail": {
+    "message": "Não deu para salvar"
+  },
+  "saveFailP": {
+    "message": "tente de novo"
+  },
+  "saveFocus": {
+    "message": "clique na página e tente de novo"
+  },
+  "noPost": {
+    "message": "Abra um post para salvar"
+  },
+  "noAuthor": {
+    "message": "Autor não informado"
+  },
+  "isPhoto": {
+    "message": "Foto"
+  },
+  "isGif": {
+    "message": "GIF"
+  },
+  "isVideo": {
+    "message": "Vídeo $1"
+  },
+  "blocked": {
+    "message": "O autor não permite baixar este vídeo."
+  },
+  "lost": {
+    "message": "Não foi possível baixar:"
+  },
+  "alt": {
+    "message": "Descrição:"
+  },
+  "pollEnd": {
+    "message": "Enquete encerrada, $1 votos"
+  },
+  "pollNow": {
+    "message": "Enquete aberta, $1 votos"
+  },
+  "replyTo": {
+    "message": "Em resposta a @$1"
+  },
+  "quoted": {
+    "message": "Post citado"
+  },
+  "quoteGone": {
+    "message": "O post citado não está disponível."
+  },
+  "community": {
+    "message": "Nota da comunidade"
+  },
+  "communityWait": {
+    "message": "Nota da comunidade proposta, ainda não aprovada"
+  },
+  "edited": {
+    "message": "editado $1 vez(es)"
+  },
+  "ai": {
+    "message": "mídia marcada como feita com IA"
+  },
+  "replies": {
+    "message": "Respostas carregadas: $1"
+  },
+  "translated": {
+    "message": "Tradução mostrada pelo X:"
+  },
+  "nReplies": {
+    "message": "respostas"
+  },
+  "nReposts": {
+    "message": "reposts"
+  },
+  "nQuotes": {
+    "message": "citações"
+  },
+  "nLikes": {
+    "message": "curtidas"
+  },
+  "nBookmarks": {
+    "message": "itens salvos"
+  },
+  "nViews": {
+    "message": "visualizações"
+  },
+  "ids": {
+    "message": "ID do post $1, ID do autor $2"
+  },
+  "savedAt": {
+    "message": "Salvo em $1, $2, pela X ID Grabber $3. Recriado com os dados carregados pelo X."
+  },
+  "left": {
+    "message": "Deixado de fora por escolha: $1"
+  },
+  "missing": {
+    "message": "Não foi possível incluir:"
+  },
+  "proofFile": {
+    "message": "verificacao.txt"
+  },
+  "proofTitle": {
+    "message": "Verificação dos arquivos"
+  },
+  "proofHow": {
+    "message": "Cada código abaixo muda se o arquivo for alterado. Ele mostra que o arquivo está igual ao que foi salvo, mas não prova sozinho que o post existiu: para uso jurídico, faça uma ata notarial. Para conferir no Windows, abra o PowerShell na pasta e rode:"
+  },
+  "yes": {
+    "message": "sim"
+  },
+  "fav": {
+    "message": "Favorito"
+  },
+  "cBorn": {
+    "message": "Criada em"
+  },
+  "cSaved": {
+    "message": "Salva em"
+  },
+  "cOld": {
+    "message": "@ anteriores"
+  },
+  "noShot": {
+    "message": "Sem o print: o navegador não deixou tirar"
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "desc": {
+    "message": "Copy permanent X account IDs, track @ changes and save complete posts in many formats. By Meresye."
+  },
+  "settings": {
+    "message": "Options"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "search": {
+    "message": "Search, or open by ID or @"
+  },
+  "open": {
+    "message": "Open"
+  },
+  "searchBad": {
+    "message": "Enter an ID, an @ or an X link."
+  },
+  "clear": {
+    "message": "Clear list"
+  },
+  "copyId": {
+    "message": "Copy ID"
+  },
+  "copyLink": {
+    "message": "Copy link"
+  },
+  "idOk": {
+    "message": "ID copied"
+  },
+  "linkOk": {
+    "message": "Link copied"
+  },
+  "fail": {
+    "message": "The browser blocked copying"
+  },
+  "noneT": {
+    "message": "No profile open"
+  },
+  "noneP": {
+    "message": "Open a profile or post to see its ID here, or use the buttons next to the @."
+  },
+  "staleT": {
+    "message": "Reload this tab"
+  },
+  "staleP": {
+    "message": "It was open before the extension was installed or updated."
+  },
+  "reload": {
+    "message": "Reload"
+  },
+  "awayT": {
+    "message": "You are not on X"
+  },
+  "awayP": {
+    "message": "Open X to copy the ID of any account."
+  },
+  "openX": {
+    "message": "Open X"
+  },
+  "where": {
+    "message": "Show buttons on"
+  },
+  "posts": {
+    "message": "Posts"
+  },
+  "postsSub": {
+    "message": "Next to the author, quoted posts too"
+  },
+  "profiles": {
+    "message": "Profiles"
+  },
+  "profilesSub": {
+    "message": "Next to the @ at the top of the profile"
+  },
+  "lists": {
+    "message": "Lists and suggestions"
+  },
+  "listsSub": {
+    "message": "Followers, search and Who to follow"
+  },
+  "by": {
+    "message": "Made by Meresye"
+  },
+  "version": {
+    "message": "Version"
+  },
+  "people": {
+    "message": "Saved accounts"
+  },
+  "clearTip": {
+    "message": "Favorites, notes and accounts with changes stay"
+  },
+  "seeAcc": {
+    "message": "See account: notes, history and what to keep"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "erase": {
+    "message": "Delete"
+  },
+  "noteT": {
+    "message": "Note"
+  },
+  "note": {
+    "message": "Note"
+  },
+  "noteP": {
+    "message": "Only you can see it"
+  },
+  "noteOk": {
+    "message": "Note saved"
+  },
+  "noteGone": {
+    "message": "Note deleted"
+  },
+  "before": {
+    "message": "Before:"
+  },
+  "was": {
+    "message": "was @$1"
+  },
+  "wasTip": {
+    "message": "This account was @$1 and is now @$2"
+  },
+  "newName": {
+    "message": "changed name"
+  },
+  "newImg": {
+    "message": "changed photo"
+  },
+  "oldImg": {
+    "message": "Previous photo"
+  },
+  "trackT": {
+    "message": "Keep when it changes"
+  },
+  "trackOne": {
+    "message": "For this account only. A change is noticed when the account shows up on your screen."
+  },
+  "trackAll": {
+    "message": "Applies to saved accounts. To choose per account, click it in the list."
+  },
+  "kAt": {
+    "message": "Account @"
+  },
+  "kName": {
+    "message": "Name"
+  },
+  "kImg": {
+    "message": "Profile photo"
+  },
+  "logT": {
+    "message": "Changes"
+  },
+  "logNone": {
+    "message": "No changes seen since you saved it."
+  },
+  "born": {
+    "message": "Account created on $1"
+  },
+  "pin": {
+    "message": "Add to favorites"
+  },
+  "unpin": {
+    "message": "Remove from favorites"
+  },
+  "drop": {
+    "message": "Remove account"
+  },
+  "dropSure": {
+    "message": "Delete this account's note and history?"
+  },
+  "saveBtn": {
+    "message": "Save post"
+  },
+  "saveBtnSub": {
+    "message": "Button with image, PDF, ZIP and copy"
+  },
+  "tagBtn": {
+    "message": "Notes and @ changes"
+  },
+  "tagBtnSub": {
+    "message": "Tag next to the name on X"
+  },
+  "choose": {
+    "message": "What to save from a post"
+  },
+  "chooseSub": {
+    "message": "Content and ZIP formats"
+  },
+  "partsT": {
+    "message": "Content"
+  },
+  "partsP": {
+    "message": "Applies to every format. Anything left out is noted in the file."
+  },
+  "part_photos": {
+    "message": "Photos"
+  },
+  "part_videos": {
+    "message": "Videos and GIFs"
+  },
+  "videosSub": {
+    "message": "When off, only the cover is kept"
+  },
+  "part_quote": {
+    "message": "Quoted post"
+  },
+  "part_counts": {
+    "message": "Numbers"
+  },
+  "countsSub": {
+    "message": "Likes, reposts, views"
+  },
+  "part_community": {
+    "message": "Community note"
+  },
+  "part_replies": {
+    "message": "Replies"
+  },
+  "repliesSub": {
+    "message": "Those already loaded on the post page"
+  },
+  "zipT": {
+    "message": "Formats in the ZIP"
+  },
+  "as_png": {
+    "message": "Image"
+  },
+  "as_pdf": {
+    "message": "PDF"
+  },
+  "as_html": {
+    "message": "Offline page"
+  },
+  "as_txt": {
+    "message": "Text"
+  },
+  "as_json": {
+    "message": "Data"
+  },
+  "as_media": {
+    "message": "Original photos and videos"
+  },
+  "fmtT": {
+    "message": "Copy ID as"
+  },
+  "backupT": {
+    "message": "Accounts backup"
+  },
+  "backupP": {
+    "message": "Accounts, notes, history and options, to keep or move to another browser."
+  },
+  "backupOut": {
+    "message": "Export"
+  },
+  "backupIn": {
+    "message": "Import"
+  },
+  "backupCsv": {
+    "message": "Export spreadsheet (CSV)"
+  },
+  "backupOk": {
+    "message": "File saved to downloads"
+  },
+  "loadT": {
+    "message": "Import backup"
+  },
+  "loadP": {
+    "message": "Choose the .json file exported by X ID Grabber. Accounts are merged with the ones you have, and the file's options are applied."
+  },
+  "loadGo": {
+    "message": "Choose file"
+  },
+  "loadOk": {
+    "message": "Done: $1 accounts imported."
+  },
+  "loadBad": {
+    "message": "This file is not an X ID Grabber backup."
+  },
+  "keysT": {
+    "message": "Keyboard shortcuts"
+  },
+  "keysGo": {
+    "message": "Change shortcuts"
+  },
+  "keysNone": {
+    "message": "Not set"
+  },
+  "cmdCopy": {
+    "message": "Copy the open account's ID"
+  },
+  "cmdSave": {
+    "message": "Save the open post"
+  },
+  "postT": {
+    "message": "Open post"
+  },
+  "saveT": {
+    "message": "Save post"
+  },
+  "zipShot": {
+    "message": "ZIP + screenshot"
+  },
+  "zipShotTip": {
+    "message": "Everything in one ZIP, plus a screenshot of the tab as it is now"
+  },
+  "copyImg": {
+    "message": "Copy image"
+  },
+  "saveAll": {
+    "message": "Save everything"
+  },
+  "making": {
+    "message": "Preparing…"
+  },
+  "fetching": {
+    "message": "Downloading media $1 of $2…"
+  },
+  "saved": {
+    "message": "Post saved"
+  },
+  "imgOk": {
+    "message": "Image copied"
+  },
+  "imgOkP": {
+    "message": "paste with Ctrl+V"
+  },
+  "saveFail": {
+    "message": "Could not save"
+  },
+  "saveFailP": {
+    "message": "try again"
+  },
+  "saveFocus": {
+    "message": "click the page and try again"
+  },
+  "noPost": {
+    "message": "Open a post to save it"
+  },
+  "noAuthor": {
+    "message": "Author not provided"
+  },
+  "isPhoto": {
+    "message": "Photo"
+  },
+  "isGif": {
+    "message": "GIF"
+  },
+  "isVideo": {
+    "message": "Video $1"
+  },
+  "blocked": {
+    "message": "The author does not allow downloading this video."
+  },
+  "lost": {
+    "message": "Could not download:"
+  },
+  "alt": {
+    "message": "Description:"
+  },
+  "pollEnd": {
+    "message": "Poll ended, $1 votes"
+  },
+  "pollNow": {
+    "message": "Poll open, $1 votes"
+  },
+  "replyTo": {
+    "message": "Replying to @$1"
+  },
+  "quoted": {
+    "message": "Quoted post"
+  },
+  "quoteGone": {
+    "message": "The quoted post is unavailable."
+  },
+  "community": {
+    "message": "Community note"
+  },
+  "communityWait": {
+    "message": "Proposed community note, not yet approved"
+  },
+  "edited": {
+    "message": "edited $1 time(s)"
+  },
+  "ai": {
+    "message": "media labeled as made with AI"
+  },
+  "replies": {
+    "message": "Loaded replies: $1"
+  },
+  "translated": {
+    "message": "Translation shown by X:"
+  },
+  "nReplies": {
+    "message": "replies"
+  },
+  "nReposts": {
+    "message": "reposts"
+  },
+  "nQuotes": {
+    "message": "quotes"
+  },
+  "nLikes": {
+    "message": "likes"
+  },
+  "nBookmarks": {
+    "message": "bookmarks"
+  },
+  "nViews": {
+    "message": "views"
+  },
+  "ids": {
+    "message": "Post ID $1, author ID $2"
+  },
+  "savedAt": {
+    "message": "Saved on $1, $2, by X ID Grabber $3. Rebuilt from the data X loaded."
+  },
+  "left": {
+    "message": "Left out by choice: $1"
+  },
+  "missing": {
+    "message": "Could not include:"
+  },
+  "proofFile": {
+    "message": "verification.txt"
+  },
+  "proofTitle": {
+    "message": "File verification"
+  },
+  "proofHow": {
+    "message": "Each code below changes if its file is altered. It shows the file is the same as when saved, but does not prove by itself that the post existed: for legal use, ask for certified evidence. To check on Windows, open PowerShell in the folder and run:"
+  },
+  "yes": {
+    "message": "yes"
+  },
+  "fav": {
+    "message": "Favorite"
+  },
+  "cBorn": {
+    "message": "Created"
+  },
+  "cSaved": {
+    "message": "Saved"
+  },
+  "cOld": {
+    "message": "Previous @"
+  },
+  "noShot": {
+    "message": "Without the screenshot: the browser did not allow it"
+  }
+}

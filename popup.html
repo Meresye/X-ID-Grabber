@@ -1,12 +1,69 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head><body>
-<div class="card">
-  <div class="top"><svg class="logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="title">ID Grabber</span></div>
-  <div class="orb"><div class="pulse"></div><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
-  <h1>Já está funcionando</h1>
-  <p>Não é necessário configurar nada. Abra o X e use os botões <b>ID</b> e <b>Link</b> nos posts e perfis.</p>
-  <div class="credits"><span>Criado por <b>Meresye</b></span>
-    <div class="btns">
-      <a class="btn" href="https://github.com/Meresye" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
-      <a class="btn primary" href="https://x.com/Meresye" target="_blank"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@Meresye</a>
-    </div></div>
-</div></body></html>
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>X ID Grabber</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<section id="home">
+  <header><img src="icons/48.png" alt=""><h1>X ID Grabber</h1><button class="ico" data-go="opts" data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></button></header>
+  <form id="go"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg><input id="q" data-p="search" autocomplete="off" spellcheck="false" maxlength="120"><button class="pill small" data-i="open" hidden></button></form>
+  <p id="bad" data-i="searchBad" role="alert" hidden></p>
+  <section class="card" id="now"></section>
+  <section class="card" id="post" hidden><h2 data-i="postT"></h2><p id="postText"></p><div class="two"><button class="pill" id="postMenu" data-i="saveT"></button><button class="pill dim" id="postZip" data-i="zipShot" data-t="zipShotTip"></button></div></section>
+  <section class="card" id="people" hidden><h2 data-i="people"></h2><div id="list"></div><button class="more" id="clear" data-i="clear" data-t="clearTip"></button></section>
+</section>
+<section id="acc" hidden>
+  <header><button class="ico" data-go="home" data-t="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="accT"></h1><button class="ico" id="pin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></header>
+  <section class="card" id="accCard"></section>
+  <section class="card"><h2 data-i="noteT"></h2><div class="field"><input id="note" data-p="noteP" maxlength="200" autocomplete="off"></div></section>
+  <section class="card"><h2 data-i="trackT"></h2><p class="hint" data-i="trackOne"></p>
+    <button class="opt" role="switch" data-one="at"><span><b data-i="kAt"></b></span><i></i></button>
+    <button class="opt" role="switch" data-one="name"><span><b data-i="kName"></b></span><i></i></button>
+    <button class="opt" role="switch" data-one="img"><span><b data-i="kImg"></b></span><i></i></button></section>
+  <section class="card"><h2 data-i="logT"></h2><div id="log"></div></section>
+  <button class="more red" id="drop" data-i="drop"></button>
+</section>
+<section id="opts" hidden>
+  <header><button class="ico" data-go="home" data-t="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="settings"></h1></header>
+  <section class="card"><h2 data-i="where"></h2>
+    <button class="opt" role="switch" data-s="off" data-k="post"><span><b data-i="posts"></b><small data-i="postsSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="off" data-k="profile"><span><b data-i="profiles"></b><small data-i="profilesSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="off" data-k="list"><span><b data-i="lists"></b><small data-i="listsSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="off" data-k="save"><span><b data-i="saveBtn"></b><small data-i="saveBtnSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="off" data-k="tag"><span><b data-i="tagBtn"></b><small data-i="tagBtnSub"></small></span><i></i></button></section>
+  <section class="card"><h2 data-i="trackT"></h2><p class="hint" data-i="trackAll"></p>
+    <button class="opt" role="switch" data-s="track" data-k="at"><span><b data-i="kAt"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="track" data-k="name"><span><b data-i="kName"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="track" data-k="img"><span><b data-i="kImg"></b></span><i></i></button></section>
+  <section class="card">
+    <button class="opt" data-go="save"><span><b data-i="choose"></b><small data-i="chooseSub"></small></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></section>
+  <section class="card"><h2 data-i="fmtT"></h2><div class="seg" role="radiogroup" data-t="fmtT"><button role="radio" data-f="id">ID</button><button role="radio" data-f="at">@ + ID</button></div></section>
+  <section class="card"><h2 data-i="backupT"></h2><p class="hint" data-i="backupP"></p><div class="two pad"><button class="pill dim" id="out" data-i="backupOut"></button><button class="pill dim" id="in" data-i="backupIn"></button><button class="pill dim wide" id="csv" data-i="backupCsv"></button></div></section>
+  <section class="card"><h2 data-i="keysT"></h2><div id="keys"></div><button class="more" id="keysGo" data-i="keysGo"></button></section>
+  <section class="card" id="by"><h2 data-i="by"></h2><div class="two pad">
+    <a class="pill dim" href="https://x.com/Meresye" target="_blank" rel="noopener">@Meresye</a>
+    <a class="pill dim" href="https://github.com/Meresye/X-ID-Grabber" target="_blank" rel="noopener">GitHub</a></div>
+    <p class="ver"></p></section>
+</section>
+<section id="save" hidden>
+  <header><button class="ico" data-go="opts" data-t="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-i="choose"></h1></header>
+  <section class="card"><h2 data-i="partsT"></h2><p class="hint" data-i="partsP"></p>
+    <button class="opt" role="switch" data-s="cut" data-k="photos"><span><b data-i="part_photos"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="cut" data-k="videos"><span><b data-i="part_videos"></b><small data-i="videosSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="cut" data-k="quote"><span><b data-i="part_quote"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="cut" data-k="counts"><span><b data-i="part_counts"></b><small data-i="countsSub"></small></span><i></i></button>
+    <button class="opt" role="switch" data-s="cut" data-k="community"><span><b data-i="part_community"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="cut" data-k="replies"><span><b data-i="part_replies"></b><small data-i="repliesSub"></small></span><i></i></button></section>
+  <section class="card"><h2 data-i="zipT"></h2>
+    <button class="opt" role="switch" data-s="zip" data-k="png"><span><b data-i="as_png"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="zip" data-k="pdf"><span><b data-i="as_pdf"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="zip" data-k="html"><span><b data-i="as_html"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="zip" data-k="txt"><span><b data-i="as_txt"></b></span><i></i></button>
+    <button class="opt" role="switch" data-s="zip" data-k="json"><span><b data-i="as_json"></b></span><i></i></button></section>
+</section>
+<section id="load" hidden>
+  <header><img src="icons/48.png" alt=""><h1 data-i="loadT"></h1></header>
+  <section class="card"><p class="hint top" data-i="loadP"></p><div class="pad"><button class="pill" id="pick" data-i="loadGo"></button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="hint" id="loaded" role="status"></p></section>
+</section>
+<div id="toast" role="status"></div>
+<script src="popup.js"></script>
+</body>
+</html>

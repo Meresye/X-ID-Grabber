@@ -1,0 +1,51 @@
+// node tests/save.mjs [pasta-da-extensao] [pasta para guardar os arquivos]: menu de salvar post e todos os formatos.
+import { createHash } from 'node:crypto'; import { mkdirSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+import { W, ok, attach, ev, until, go, B, iso, inside, tap, key, file, shot, end, stop, page, extId, asked } from './drive.mjs';
+const out = resolve(process.argv[3] || join(tmpdir(), 'xidg-saida')), POST = '/NASA/status/2000000000000000001', u32 = (b, o) => b.readUInt32LE(o), u16 = (b, o) => b.readUInt16LE(o);
+const unzip = b => { const r = {}; let e = b.length - 22, o = u32(b, e + 16); for (let i = 0; i < u16(b, e + 10); i++) { const n = u16(b, o + 28), name = b.toString('utf8', o + 46, o + 46 + n), at = u32(b, o + 42), h = 30 + u16(b, at + 26); r[name] = b.subarray(at + h, at + h + u32(b, o + 24)); o += 46 + n; } return r; };
+const openMenu = async (sel = '#m1') => { await ev(B(sel, 'save') + '.click()'); await W(200); return (await inside()).map(x => x.text); };
+const busy = async () => { for (let i = 0; i < 100 && await ev(`return /^(Montando|Baixando)/.test(document.querySelector('.xidg-toast').textContent)`); i++) await W(100); return ev(`return document.querySelector('.xidg-toast b').textContent`); };
+try {
+  mkdirSync(out, { recursive: true }); await go(POST);
+  ok('botão de salvar só onde é post do autor', await ev(`return [...document.querySelectorAll('.xidg')].map(b=>(b.closest('article')||{}).id+':'+b.querySelectorAll('[data-a=save]').length)`), ['m1:1', 'q1:1', 'r1:1', 'r2:1', 'e1:1', 't1:1', 's1:0']);
+  const menu = await openMenu(); ok('menu', menu, ['Copiar imagem|Ctrl+V', 'Salvar tudo|ZIP', 'Imagem|PNG', 'PDF|PDF', 'Página offline|HTML', 'Texto|TXT', 'Dados|JSON', 'Fotos e vídeos originais|5', 'Nota|@NASA', 'O que salvar do post']); await shot(join(out, 'menu.png'));
+  await key('l', 76); await key('Escape', 27); ok('teclas não chegam ao X e Esc fecha', [await ev('return keys'), (await inside()).length], [[], 0]);
+  await openMenu(); for (const [k, c] of [['ArrowDown', 40], ['ArrowUp', 38], ['ArrowUp', 38]]) await key(k, c); ok('setas andam no menu', await ev(`return !!document.querySelector('.xidg-pop')`)); await key('Escape', 27);
+
+  // copiar imagem (a área de transferência de verdade não é tocada)
+  await iso(`globalThis.got=null;navigator.clipboard.write=async x=>{const b=await x[0].getType('image/png');const i=await createImageBitmap(b);globalThis.got=[x[0].types.join(),b.type,i.width,i.height>1500]}`);
+  await openMenu(); ok('toca em copiar', await tap('Copiar imagem')); await busy(); ok('imagem copiada em PNG', [await iso('return globalThis.got'), await ev(`return document.querySelector('.xidg-toast').textContent`)], [['image/png', 'image/png', 1200, true], 'Imagem copiadacole com Ctrl+V']);
+
+  const get = async (label, tail, sel) => { await openMenu(sel); if (!await tap(label)) return null; const f = await file(tail); await busy(); return f; };
+  const zip = await get('Salvar tudo', '.zip'); ok('nome do ZIP', /^x_NASA_2000000000000000001_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d\.zip$/.test(zip?.name) || zip?.name); const Z = unzip(zip.data); writeFileSync(join(out, 'post.zip'), zip.data);
+  rmSync(join(out, 'zip'), { recursive: true, force: true }); mkdirSync(join(out, 'zip/midia'), { recursive: true }); for (const k in Z) writeFileSync(join(out, 'zip', k), Z[k]);
+  ok('ZIP: conteúdo', Object.keys(Z), ['post.png', 'post.pdf', 'post.txt', 'post.json', 'post.html', 'midia/1.png', 'midia/2.png', 'midia/3-capa.png', 'midia/3.mp4', 'midia/4-capa.png', 'midia/citado-5.png', 'verificacao.txt']);
+  const V = Z['verificacao.txt'].toString(); ok('códigos SHA-256 conferem', Object.keys(Z).filter(k => k !== 'verificacao.txt' && !V.includes(createHash('sha256').update(Z[k]).digest('hex') + '  ' + k)), []);
+  ok('vídeo em qualidade máxima; o que o autor bloqueou não é baixado', [Z['midia/3.mp4'].toString().startsWith('/V.mp4'), asked.some(u => /\/W[^/]*\.mp4/.test(u)), V.includes('não permite baixar')], [true, false, true]);
+  ok('fotos no tamanho original', ['A', 'B', 'C'].every(n => asked.includes(`https://pbs.twimg.com/media/${n}.jpg?name=orig`)));
+  const J = JSON.parse(Z['post.json']), P = J.post; ok('dados: texto, autor, números', [P.text.includes('🚀👩‍🚀 com @esa em #Marte <script>window.furou=1</script> ]]> &amp;'), P.text.endsWith('https://www.nasa.gov/missao fim'), P.user.id, P.counts.likes, P.counts.views, P.created, P.edits.length, P.community.pending], [true, true, '11348282', 98765, 1234567, new Date(1798000000000).toISOString(), 2, true]);
+  ok('dados: citado, respostas certas, tradução', [P.quote.user.at, P.quote.media.length, J.replies.map(r => r.text), P.translation.text], ['Space_Station', 1, ['Primeira resposta', 'Segunda resposta'], 'Launch at 2:35 pm']);
+  ok('nada privado de quem salva', /SEGREDO|favorited|bookmarked|perspective/.test(Z['post.json'].toString() + Z['post.html'] + Z['post.txt']), false);
+  const T = Z['post.txt'].toString(); ok('texto: tudo escrito', ['Nome NASA (@NASA, ID 11348282)', 'Foguete na plataforma <b>1</b>', 'Post citado', '98.765 curtidas', 'Respostas carregadas: 2', 'Launch at', 'Falta contexto', 'https://x.com/NASA/status/2000000000000000001', 'ainda não aprovada'].filter(x => !T.includes(x)), []);
+  const png = await get('Imagem', '.png'); ok('PNG', [png.data.readUInt32BE(16), png.data.readUInt32BE(20) > 1500], [1200, true]); writeFileSync(join(out, 'post.png'), png.data);
+  const pdf = await get('PDF', '.pdf'), S = pdf.data.toString('latin1'), x0 = +/startxref\n(\d+)/.exec(S)[1]; writeFileSync(join(out, 'post.pdf'), pdf.data); ok('PDF: índice certo', [S.slice(0, 8), S.slice(x0, x0 + 4), [...S.slice(x0).matchAll(/(\d{10}) 00000 n/g)].every((m, i) => S.startsWith(i + 1 + ' 0 obj', +m[1])), S.includes('/URI(https://x.com/NASA/status/2000000000000000001)')], ['%PDF-1.4', 'xref', true, true]);
+  const html = await get('Página offline', '.html'); writeFileSync(join(out, 'post.html'), html.data); ok('página: rodapé sem sobras', /<div class="f">.*2\.1\.0[^<]*<\/p><\/div>/s.test(html.data)); ok('página: um arquivo só, sem código', [/<script/i.test(html.data), (html.data.toString().match(/src="(?!data:)/g) || []).length, /default-src 'none'/.test(html.data)], [false, 0, true]);
+  const mid = await get('Fotos e vídeos', '_midia.zip'); ok('mídias', Object.keys(unzip(mid.data)), ['1.png', '2.png', '3-capa.png', '3.mp4', '4-capa.png', 'citado-5.png']);
+
+  // abre a página do ZIP e a avulsa como arquivo, sem internet
+  for (const [n, f] of [['zip', join(out, 'zip/post.html')], ['avulsa', join(out, 'post.html')]]) { const t = await attach(pathToFileURL(f).href); await until('document.readyState==="complete"', t); await W(300); ok('abre offline: ' + n, await ev(`const i=[...document.images];return [i.length>6,i.filter(x=>!x.naturalWidth).length,window.furou===undefined,document.querySelectorAll('video').length,document.documentElement.scrollWidth<=innerWidth]`, t), [true, 0, true, 1, true]); await shot(join(out, 'pagina-' + n + '.png'), t); }
+
+  // enquete, resposta e repost
+  const poll = await get('Dados', '.json', '#t1'), q = JSON.parse(poll.data).post; ok('repost salva o original; enquete e resposta', [q.id, q.card.poll, q.card.final, q.replyTo.at, q.replyTo.post.text], ['2000000000000000020', [{ label: 'Marte', votes: 75 }, { label: 'Vênus', votes: 25 }], true, 'Space_Station', 'Post citado com foto']);
+  // escolhas do painel
+  await iso(`await chrome.storage.local.set({cut:['photos','counts','replies','quote','videos'],zip:['pdf','html','json']})`); await W(200); await openMenu(); await tap('Salvar tudo'); await W(500); await busy(); const { readdirSync, readFileSync } = await import('node:fs'), { files } = await import('./drive.mjs'); const last = readdirSync(files).filter(f => /\d( \(\d\))?\.zip$/.test(f) && f !== zip.name).pop(), Y = last ? unzip(readFileSync(join(files, last))) : {};
+  ok('escolhas: só o pedido, e o que ficou de fora é anotado', [Object.keys(Y), /curtidas/.test(Y['post.txt']), String(Y['post.txt']).includes('Deixado de fora por escolha: Fotos, Vídeos e GIFs, Post citado, Números, Respostas')], [['post.png', 'post.txt', 'midia/1-capa.png', 'midia/2-capa.png', 'verificacao.txt'], false, true]);
+  // ZIP com print, pedido pelo painel
+  const names = () => new Set(readdirSync(files)), newZip = async before => { for (let i = 0; i < 80; i++) { const f = [...names()].find(x => !before.has(x) && x.endsWith('.zip')); if (f) { await W(150); return unzip(readFileSync(join(files, f))); } await W(100); } return {}; };
+  const pane = await attach(`chrome-extension://${extId}/popup.html`); await until('document.body.dataset.ready', pane); const ask = shot => ev(`const t=(await chrome.tabs.query({url:'https://x.com/*'}))[0];return chrome.tabs.sendMessage(t.id,{t:'zip',shot:${JSON.stringify(shot)}})`, pane);
+  let was = names(); await W(1100); await ask('data:image/png;base64,' + Buffer.from('foto da tela').toString('base64')); const a1 = await newZip(was); ok('print entra no ZIP', a1['tela.png']?.toString(), 'foto da tela'); await busy();
+  was = names(); await W(1100); await ask(''); const a2 = await newZip(was); await busy(); ok('print que falhou é avisado', [a2['tela.png'] === undefined, /Sem o print/.test(a2['verificacao.txt']), await ev(`return /Sem o print/.test(document.querySelector('.xidg-toast').textContent)`)], [true, true, true]);
+  await iso(`await chrome.storage.local.set({cut:[],zip:[],off:['save']})`); await W(150); ok('esconder o botão', await ev(`return getComputedStyle(${B('#m1', 'save')}).display`), 'none'); await iso(`await chrome.storage.local.set({off:[]})`);
+  const pop = await attach(`chrome-extension://${extId}/popup.html`); await until('document.body.dataset.ready', pop); ok('painel conhece o post aberto', await ev(`const t=(await chrome.tabs.query({url:'https://x.com/*'}))[0];const p=await chrome.tabs.sendMessage(t.id,'post');await chrome.tabs.sendMessage(t.id,{t:'save-post'});return [p.id,p.replies,p.media]`, pop), ['2000000000000000001', 2, 4]); await W(150); ok('atalho abre o menu', (await inside()).length, 10);
+} catch (e) { stop(e); }
+await end();
